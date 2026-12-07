@@ -33,10 +33,12 @@ Read only the files the task needs, usually one to three. Paths are relative to 
 - **Run green.** Done means the code ran clean, convergence and batch errors (`continue_on_batch_error`, `batch_error`) were checked, and assumptions (method, symmetric vs asymmetric, loading limits, sensor sigmas, source `sk`) are stated.
 - **Libraries.** PGM, PGM-DS, PGM-IO, `numpy`, `pandas`, `matplotlib`, `seaborn`, with `numpy` preferred over `pandas`; add the library a source format needs (e.g. `pandapower`).
 - **Graphs.** Run every graph operation through PGM-DS (`Grid`, graph container), so topology stays consistent with the grid model.
-- **Ask.** Ask the user only when the answer changes the result: limits, calculation type, time-series start datetime, a library outside the list, or, for a new code deliverable with no stated or visible preference, `.py` vs `.ipynb`. Otherwise pick a default (`.py`) and state it.
+- **Ask.** Ask the user only when the answer changes the result: limits, calculation type, time-series start datetime, a library outside the list, or, for a new code deliverable with no stated or visible preference, plain `.py`, `.py` with interactive `# %%` cells, or `.ipynb`. Otherwise pick a default (`.py`) and state it.
 
 ## Deliverable standards
 **Scripts (`.py`)**, unless the user gave their own standards: logic in well-named functions (`load_data()`, `run_power_flow()`, `plot_results()`); `main()` calls them in order and holds no logic; end with `if __name__ == "__main__": main()`.
+
+**Interactive scripts (`.py`)**: follow the script standards, separate logical cells with `# %%`, and optionally use `# %% [markdown]` for commented markdown headings.
 
 **Notebooks (`.ipynb`)**: logical cells, each section introduced by a markdown heading.
 
